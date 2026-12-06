@@ -4,22 +4,20 @@ class Solution {
         for(String str : strs){
             char[] arr = str.toCharArray();
             Arrays.sort(arr);
-            String sorted = new String(arr);
-            if(map.containsKey(sorted)){
-                map.get(sorted).add(str);
+            String latest = new String(arr);
+            if(map.containsKey(latest)){
+                map.get(latest).add(str);
             }
             else{
-                List<String> list = new ArrayList<>();
-                list.add(str);
-                map.put(sorted,list);
+                List<String> ans = new ArrayList<>();
+                ans.add(str);
+                map.put(latest,ans);
             }
         }
-
-        List<List<String>> ans = new ArrayList<>();
+        List<List<String>> list = new ArrayList<>();
         for(String key : map.keySet()){
-            List<String> curr = map.get(key);
-            ans.add(curr);
+            list.add(map.get(key));
         }
-        return ans;
+        return list;
     }
 }
