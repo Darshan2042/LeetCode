@@ -1,17 +1,26 @@
 class Solution {
     public boolean isPalindrome(String s) {
-        String c = s.replaceAll("[^a-zA-Z0-9]", "").toLowerCase();
-        char[] arr = c.toCharArray();
-        int left = 0;
-        int right = arr.length-1;
-        while(left < right){
-            char temp = arr[left];
-            arr[left] = arr[right];
-            arr[right] = temp;
-            left++;
-            right--;
+        char[] arr = s.toCharArray();
+        StringBuilder sb = new StringBuilder();
+        for(char ch : arr){
+            if(Character.isLetterOrDigit(ch)){
+                sb.append(Character.toLowerCase(ch));
+            }
         }
-        String rev = new String(arr);
-        return c.equals(rev);
+        return check(new String(sb));
+    }
+
+    public boolean check(String s){
+        char[] arr = s.toCharArray();
+        int low = 0;
+        int high = s.length()-1;
+        while (low < high){
+            if(arr[low] != arr[high]){
+                return false;
+            }
+            low++;
+            high--;
+        }
+        return true;
     }
 }
