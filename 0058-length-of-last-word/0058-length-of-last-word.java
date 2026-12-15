@@ -1,7 +1,7 @@
 class Solution {
     public int lengthOfLastWord(String s) {
-        String[] arr = s.split("\\s");
-        String ans = arr[arr.length-1];
-        return ans.length(); 
+        String[] arr = s.split(" ");
+        String last = arr[arr.length-1];
+        return last.length();
     }
 }
